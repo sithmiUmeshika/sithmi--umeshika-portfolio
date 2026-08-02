@@ -1,26 +1,237 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050816;
+  --background-secondary: #080d1f;
+  --foreground: #f8fafc;
+  --muted: #94a3b8;
+
+  --primary: #38bdf8;
+  --primary-dark: #0284c7;
+  --secondary: #8b5cf6;
+  --accent: #22d3ee;
+
+  --card: rgba(15, 23, 42, 0.7);
+  --card-hover: rgba(30, 41, 59, 0.82);
+  --border: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(56, 189, 248, 0.45);
+
+  --shadow-primary: rgba(56, 189, 248, 0.18);
+  --shadow-secondary: rgba(139, 92, 246, 0.16);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(56, 189, 248, 0.13),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 12%,
+      rgba(139, 92, 246, 0.13),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 50% 85%,
+      rgba(34, 211, 238, 0.06),
+      transparent 38%
+    ),
+    linear-gradient(
+      180deg,
+      var(--background) 0%,
+      var(--background-secondary) 50%,
+      #040611 100%
+    );
+
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 45px 45px;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.8),
+    transparent 90%
+  );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(2, 6, 23, 0.35)
+  );
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+section {
+  position: relative;
+  scroll-margin-top: 90px;
+}
+
+::selection {
+  color: #020617;
+  background: var(--primary);
+}
+
+/* Premium glass card */
+
+.glass {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.82),
+      rgba(15, 23, 42, 0.55)
+    );
+
+  border: 1px solid var(--border);
+  box-shadow:
+    0 20px 60px rgba(2, 6, 23, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Gradient text */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--accent),
+    var(--secondary)
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Reusable section container */
+
+.section-container {
+  width: min(1180px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Section spacing */
+
+.section-padding {
+  padding-block: 110px;
+}
+
+/* Small section label */
+
+.section-label {
+  margin-bottom: 14px;
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Section heading */
+
+.section-heading {
+  max-width: 760px;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+/* Muted text */
+
+.muted-text {
+  color: var(--muted);
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid #050816;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    var(--primary),
+    var(--secondary)
+  );
+}
+
+/* Responsive spacing */
+
+@media (max-width: 768px) {
+  .section-container {
+    width: min(100% - 28px, 1180px);
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
 }
