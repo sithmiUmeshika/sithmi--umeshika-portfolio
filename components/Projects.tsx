@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight,
@@ -25,6 +26,7 @@ type Project = {
   status: ProjectStatus;
   description: string;
   technologies: string[];
+  image: string;
   github?: string;
   demo?: string;
   featured?: boolean;
@@ -37,6 +39,7 @@ const projects: Project[] = [
     category: "Machine Learning",
     status: "Completed",
     icon: BrainCircuit,
+    image: "/projects/customer-churn.png",
     description:
       "An end-to-end machine learning application that predicts whether a telecommunications customer is likely to leave. The system provides churn probability, customer risk level, and retention recommendations.",
     technologies: [
@@ -55,6 +58,7 @@ const projects: Project[] = [
     category: "Machine Learning",
     status: "Completed",
     icon: ShieldCheck,
+    image: "/projects/credit-card-fraud.png",
     description:
       "A machine learning application that analyzes transaction data and predicts whether a credit card transaction is likely to be fraudulent.",
     technologies: [
@@ -70,6 +74,7 @@ const projects: Project[] = [
     category: "AI, IoT and Smart Agriculture",
     status: "Under Development",
     icon: Leaf,
+    image: "/projects/agrivision.png",
     featured: true,
     description:
       "An integrated AI and IoT decision support system for smart farming and agricultural market intelligence in Sri Lanka. It includes crop recommendations, market price prediction, farm monitoring, and farmer support.",
@@ -86,6 +91,7 @@ const projects: Project[] = [
     category: "Deep Learning Research",
     status: "Ongoing Research",
     icon: Database,
+    image: "/projects/academic-risk.png",
     description:
       "An explainable hybrid machine learning and deep learning framework for early academic risk detection and learning analytics in higher education.",
     technologies: [
@@ -101,6 +107,7 @@ const projects: Project[] = [
     category: "Application Development",
     status: "Completed",
     icon: ShoppingCart,
+    image: "/projects/smart-mart.png",
     description:
       "A digital shopping application designed to support product browsing, purchasing, authentication, and store-related activities through a user-friendly interface.",
     technologies: [
@@ -116,6 +123,7 @@ const projects: Project[] = [
     category: "Software Development",
     status: "Completed",
     icon: Stethoscope,
+    image: "/projects/medical-store.png",
     description:
       "A management system developed to support medicine inventory, sales, customer records, stock monitoring, and daily medical store operations.",
     technologies: [
@@ -130,6 +138,7 @@ const projects: Project[] = [
     category: "DevOps and Web Development",
     status: "Completed",
     icon: Box,
+    image: "/projects/docker-web-app.png",
     description:
       "A containerized web application developed to demonstrate Docker-based packaging, deployment, and consistent execution across different environments.",
     technologies: [
@@ -152,7 +161,8 @@ function getStatusStyle(status: ProjectStatus) {
 
   if (status === "Under Development") {
     return {
-      badge: "border-amber-400/20 bg-amber-400/10 text-amber-300",
+      badge:
+        "border-amber-400/20 bg-amber-400/10 text-amber-300",
       dot: "bg-amber-400",
     };
   }
@@ -226,25 +236,27 @@ export default function Projects() {
               >
                 <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-cyan-400/0 blur-3xl transition duration-500 group-hover:bg-cyan-400/10" />
 
-                <div className="relative flex h-60 items-center justify-center overflow-hidden border-b border-white/10 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-violet-600/10">
-                  <div className="absolute h-44 w-44 rounded-full bg-cyan-400/10 blur-3xl" />
+                <div className="relative h-60 overflow-hidden border-b border-white/10 bg-[#07101f]">
+                  <Image
+                    src={project.image}
+                    alt={`${project.title} project cover`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    className="object-cover transition duration-700 group-hover:scale-105"
+                  />
 
-                  <div className="relative flex flex-col items-center px-6 text-center">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-300 shadow-[0_0_30px_rgba(34,211,238,0.12)]">
-                      <Icon size={30} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#050816]/90 via-[#050816]/10 to-transparent" />
+
+                  <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-400/20 bg-[#07101f]/80 text-cyan-300 backdrop-blur-xl">
+                      <Icon size={24} />
                     </div>
 
-                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
-                      Project Preview
-                    </p>
-
-                    <h4 className="mt-3 text-2xl font-black text-white">
-                      {project.title}
-                    </h4>
-
-                    <p className="mt-2 text-sm text-slate-500">
-                      Cover image coming soon
-                    </p>
+                    {project.featured && (
+                      <div className="rounded-full border border-cyan-400/20 bg-[#07101f]/80 px-3.5 py-2 text-xs font-semibold text-cyan-300 backdrop-blur-xl">
+                        Featured
+                      </div>
+                    )}
                   </div>
 
                   <div className="absolute left-5 top-5">
@@ -257,12 +269,6 @@ export default function Projects() {
                       {project.status}
                     </span>
                   </div>
-
-                  {project.featured && (
-                    <div className="absolute right-5 top-5 rounded-full border border-cyan-400/20 bg-[#07101f]/80 px-3.5 py-2 text-xs font-semibold text-cyan-300 backdrop-blur-xl">
-                      Featured
-                    </div>
-                  )}
                 </div>
 
                 <div className="relative flex flex-1 flex-col p-6 sm:p-7">
