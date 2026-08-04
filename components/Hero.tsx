@@ -25,7 +25,7 @@ export default function Hero() {
 
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.014)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.014)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
-      <div className="relative mx-auto grid min-h-[calc(100vh-10rem)] w-full max-w-[1340px] items-center gap-16 lg:grid-cols-[1fr_0.85fr] lg:gap-20 xl:gap-24">
+      <div className="relative mx-auto grid min-h-[calc(100vh-6rem)] w-full max-w-[1340px] items-center gap-16 pt-10 lg:grid-cols-[1fr_0.85fr] lg:gap-20 lg:pt-14 xl:gap-24">
         {/* Left content */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
@@ -151,7 +151,7 @@ export default function Hero() {
           initial={{ opacity: 0, x: 30 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.1 }}
-          className="mx-auto flex w-full max-w-[470px] items-center justify-center lg:justify-self-center"
+          className="mx-auto flex w-full max-w-[470px] items-center justify-center lg:translate-y-8 lg:justify-self-center"
         >
           <div className="relative w-full overflow-hidden rounded-[2.4rem] border border-cyan-400/20 bg-[#0a1628] px-7 pb-7 pt-8 shadow-[0_32px_90px_rgba(0,0,0,0.4)] sm:px-9 sm:pb-8">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-violet-500/10 blur-3xl" />
@@ -167,7 +167,7 @@ export default function Hero() {
                   fill
                   priority
                   sizes="(max-width: 640px) 270px, 310px"
-                  className="object-cover object-[center_28%]"
+                  className="object-cover object-[center_15%]"
                 />
               </div>
             </div>
