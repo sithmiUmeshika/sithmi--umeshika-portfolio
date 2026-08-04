@@ -38,7 +38,7 @@ const skillGroups = [
   {
     title: "AI & Data Science",
     description:
-      "Core areas I use to analyze data, build intelligent models, and create predictive solutions.",
+      "Core knowledge areas used to analyze data, build predictive models, and develop intelligent solutions.",
     icon: BrainCircuit,
     skills: [
       { name: "Machine Learning", icon: BrainCircuit },
@@ -51,7 +51,7 @@ const skillGroups = [
   {
     title: "Programming Languages",
     description:
-      "Languages I use for data science, application development, scripting, and databases.",
+      "Languages used for data science, application development, scripting, databases, and web technologies.",
     icon: Code2,
     skills: [
       { name: "Python", icon: FaPython },
@@ -65,7 +65,7 @@ const skillGroups = [
   {
     title: "Frameworks & Libraries",
     description:
-      "Libraries and frameworks I use for model development, data processing, and deployment.",
+      "Libraries and frameworks used for data processing, machine learning, computer vision, and application deployment.",
     icon: Boxes,
     skills: [
       { name: "TensorFlow", icon: SiTensorflow },
@@ -80,7 +80,7 @@ const skillGroups = [
   {
     title: "Tools & Platforms",
     description:
-      "Platforms and tools I use for analytics, databases, version control, deployment, and development.",
+      "Tools and platforms used for analytics, databases, version control, deployment, and software development.",
     icon: Wrench,
     skills: [
       { name: "Power BI", icon: FaChartBar },
@@ -98,35 +98,43 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative overflow-hidden bg-[#050816] px-6 py-24 sm:py-28"
+      className="relative overflow-hidden bg-[#050816] px-6 py-24 sm:px-8 sm:py-28 lg:px-10 xl:px-12"
     >
-      <div className="pointer-events-none absolute -left-40 top-20 h-80 w-80 rounded-full bg-cyan-500/10 blur-[140px]" />
+      {/* Background effects */}
+      <div className="pointer-events-none absolute -left-44 top-24 h-[380px] w-[380px] rounded-full bg-cyan-500/[0.07] blur-[150px]" />
 
-      <div className="pointer-events-none absolute -right-40 bottom-20 h-96 w-96 rounded-full bg-purple-600/10 blur-[150px]" />
+      <div className="pointer-events-none absolute -right-44 bottom-20 h-[420px] w-[420px] rounded-full bg-violet-600/[0.07] blur-[160px]" />
 
-      <div className="relative mx-auto w-full max-w-7xl">
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:60px_60px]" />
+
+      <div className="relative mx-auto w-full max-w-[1340px]">
+        {/* Section heading */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.65 }}
           className="mx-auto max-w-3xl text-center"
         >
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">
-            Technical expertise
+            Technical Expertise
           </p>
 
-          <h2 className="text-4xl font-black text-white sm:text-5xl">
-            My <span className="gradient-text">Skills</span>
+          <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+            My{" "}
+            <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
+              Skills
+            </span>
           </h2>
 
           <p className="mt-6 text-base leading-8 text-slate-400 sm:text-lg">
-            A collection of technologies, tools, and technical areas I use to
-            build complete data-driven and intelligent applications.
+            Technologies, tools, and technical areas I use to build complete
+            data-driven, intelligent, and interactive applications.
           </p>
         </motion.div>
 
-        <div className="mt-16 grid gap-7 lg:grid-cols-2">
+        {/* Skill groups */}
+        <div className="mt-16 grid items-stretch gap-7 lg:grid-cols-2">
           {skillGroups.map((group, groupIndex) => {
             const GroupIcon = group.icon;
 
@@ -135,15 +143,20 @@ export default function Skills() {
                 key={group.title}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.15 }}
                 transition={{
                   duration: 0.65,
-                  delay: groupIndex * 0.1,
+                  delay: groupIndex * 0.08,
                 }}
-                className="glass group rounded-3xl p-6 transition duration-300 hover:border-cyan-400/30 sm:p-8"
+                whileHover={{ y: -6 }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.22)] backdrop-blur-xl transition duration-500 hover:border-cyan-400/30 hover:shadow-[0_28px_80px_rgba(34,211,238,0.08)] sm:p-8"
               >
-                <div className="flex items-start gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/10 text-cyan-400">
+                {/* Card glow */}
+                <div className="pointer-events-none absolute -right-20 -top-20 h-52 w-52 rounded-full bg-cyan-400/0 blur-3xl transition duration-500 group-hover:bg-cyan-400/[0.08]" />
+
+                {/* Group heading */}
+                <div className="relative flex items-start gap-4">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/20 bg-cyan-400/[0.08] text-cyan-400 transition duration-300 group-hover:border-cyan-400/40 group-hover:bg-cyan-400/[0.12]">
                     <GroupIcon size={27} />
                   </div>
 
@@ -152,34 +165,35 @@ export default function Skills() {
                       {group.title}
                     </h3>
 
-                    <p className="mt-2 leading-7 text-slate-400">
+                    <p className="mt-2 max-w-xl leading-7 text-slate-400">
                       {group.description}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-7 grid gap-3 sm:grid-cols-2">
+                {/* Skills */}
+                <div className="relative mt-8 grid flex-1 gap-3 sm:grid-cols-2">
                   {group.skills.map((skill, skillIndex) => {
                     const SkillIcon = skill.icon;
 
                     return (
                       <motion.div
                         key={skill.name}
-                        initial={{ opacity: 0, scale: 0.95 }}
+                        initial={{ opacity: 0, scale: 0.96 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{
                           duration: 0.4,
-                          delay: groupIndex * 0.05 + skillIndex * 0.04,
+                          delay: groupIndex * 0.04 + skillIndex * 0.035,
                         }}
                         whileHover={{
                           y: -4,
-                          scale: 1.02,
+                          scale: 1.015,
                         }}
-                        className="group/skill flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.04] p-4 transition duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/[0.06]"
+                        className="group/skill flex min-h-[74px] items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-4 transition duration-300 hover:border-cyan-400/30 hover:bg-cyan-400/[0.055]"
                       >
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-400 transition duration-300 group-hover/skill:rotate-6 group-hover/skill:border-cyan-400/30">
-                          <SkillIcon size={21} />
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-cyan-400 transition duration-300 group-hover/skill:rotate-3 group-hover/skill:border-cyan-400/30 group-hover/skill:bg-cyan-400/[0.08]">
+                          <SkillIcon size={22} />
                         </div>
 
                         <span className="font-medium text-slate-200">
@@ -193,6 +207,36 @@ export default function Skills() {
             );
           })}
         </div>
+
+        {/* Bottom summary */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-10 grid gap-4 rounded-[2rem] border border-white/10 bg-white/[0.025] p-5 sm:grid-cols-3 sm:p-6"
+        >
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center">
+            <p className="text-2xl font-black text-cyan-400">20+</p>
+            <p className="mt-1 text-sm text-slate-400">
+              Technical Skills
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center">
+            <p className="text-2xl font-black text-cyan-400">4</p>
+            <p className="mt-1 text-sm text-slate-400">
+              Skill Categories
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-center">
+            <p className="text-2xl font-black text-cyan-400">7</p>
+            <p className="mt-1 text-sm text-slate-400">
+              Practical Projects
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
