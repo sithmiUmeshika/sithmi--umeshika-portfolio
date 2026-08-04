@@ -120,14 +120,14 @@ export default function Navbar() {
         </div>
 
         {/* Desktop CV */}
-        <a
-          href="/Sithmi_Umeshika_Dissanayaka_CV.pdf"
-          download="Sithmi_Umeshika_Dissanayaka_CV.pdf"
-          className="hidden shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_10px_30px_rgba(34,211,238,0.18)] transition duration-300 hover:-translate-y-0.5 2xl:inline-flex"
-        >
-          Download CV
-          <Download size={17} />
-        </a>
+       <a
+  href="/Sithmi_Umeshika_Dissanayaka_Professional_CV_Final.pdf"
+  download="Sithmi_Umeshika_Dissanayaka_Professional_CV_Final.pdf"
+  className="hidden shrink-0 items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_10px_30px_rgba(34,211,238,0.18)] transition duration-300 hover:-translate-y-0.5 2xl:inline-flex"
+>
+  Download CV
+  <Download size={17} />
+</a>
 
         {/* Mobile / tablet menu */}
         <button
@@ -175,14 +175,14 @@ export default function Navbar() {
           })}
 
           <a
-            href="/Sithmi_Umeshika_Dissanayaka_CV.pdf"
-            download="Sithmi_Umeshika_Dissanayaka_CV.pdf"
-            onClick={closeMenu}
-            className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-sm font-semibold text-slate-950 sm:col-span-2"
-          >
-            Download CV
-            <Download size={17} />
-          </a>
+  href="/Sithmi_Umeshika_Dissanayaka_Professional_CV_Final.pdf"
+  download="Sithmi_Umeshika_Dissanayaka_Professional_CV_Final.pdf"
+  onClick={closeMenu}
+  className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-blue-500 px-5 py-3 text-sm font-semibold text-slate-950 sm:col-span-2"
+>
+  Download CV
+  <Download size={17} />
+</a>
         </div>
       </div>
     </header>

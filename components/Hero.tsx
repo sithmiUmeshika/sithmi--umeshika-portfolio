@@ -78,13 +78,13 @@ export default function Hero() {
             </a>
 
             <a
-              href="/Sithmi_Umeshika_Dissanayaka_Professional_CV.pdf"
-              download="Sithmi_Umeshika_Dissanayaka_Professional_CV.pdf"
-              className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-3.5 font-semibold text-slate-200 transition duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:text-violet-300"
-            >
-              <Download size={18} />
-              Download CV
-            </a>
+  href="/Sithmi_Umeshika_Dissanayaka_Professional_CV_Final.pdf"
+  download="Sithmi_Umeshika_Dissanayaka_Professional_CV_Final.pdf"
+  className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-3.5 font-semibold text-slate-200 transition duration-300 hover:-translate-y-1 hover:border-violet-400/30 hover:text-violet-300"
+>
+  <Download size={18} />
+  Download CV
+</a>
           </div>
 
           {/* Social links */}
